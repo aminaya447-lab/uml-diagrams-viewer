@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UML Diagrams Explorer – Software Engineering Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="grid"></i></div>
+
+<div class="app">
+  <aside class="sidebar glass">
+    <a class="brand" href="#" id="brandHome" aria-label="Home">
+      <span class="logo">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="11" height="8" rx="2"/><rect x="18" y="20" width="11" height="8" rx="2"/><rect x="18" y="4" width="11" height="8" rx="2"/><path d="M8.5 12v8a2 2 0 0 0 2 2H18"/></svg>
+      </span>
+      <span class="brand-text"><b>SE Project</b><small>UML Explorer</small></span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Diagrams"></nav>
+
+    <div class="side-foot">Software Engineering<br>Ticket Booking System</div>
+  </aside>
+
+  <main class="content">
+    <!-- HOME -->
+    <section id="home" class="view home">
+      <div class="hero glass">
+        <div class="hero-text">
+          <p class="chip"><span class="dot"></span> Ticket Booking System</p>
+          <h1>Software Engineering Project</h1>
+          <h2>UML Diagrams Explorer</h2>
+          <p class="desc">An interactive walkthrough of the analysis and design models behind our opera ticket booking system. Choose a diagram to inspect its actors, flows, classes and objects in full detail.</p>
+          <button class="cta" id="startBtn">Start exploring</button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="node n1"><span></span><span></span></div>
+          <div class="node n2"><span></span><span></span></div>
+          <div class="node n3"><span></span><span></span></div>
+          <svg class="links" viewBox="0 0 300 260" fill="none"><path d="M90 70 C 150 70, 140 120, 200 120"/><path d="M90 70 C 90 140, 100 170, 140 190"/><path d="M200 140 C 200 170, 190 180, 190 190"/></svg>
+        </div>
+      </div>
+
+      <div class="section-head"><h3>Choose a diagram</h3><span id="count">6 diagrams</span></div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <!-- VIEWER -->
+    <section id="viewer" class="view viewer" hidden>
+      <div class="vbar glass">
+        <button class="btn" id="backBtn" title="Back to overview (Esc)"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Back</span></button>
+        <div class="vtitle">
+          <span class="vicon" id="vIcon"></span>
+          <div><h3 id="vName"></h3><small id="vSub"></small></div>
+        </div>
+        <div class="tools">
+          <div class="group">
+            <button class="btn icon" id="prevBtn" title="Previous diagram"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="btn icon" id="nextBtn" title="Next diagram"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="group">
+            <button class="btn icon" id="zoomOut" title="Zoom out"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/></svg></button>
+            <span id="zoomLevel" class="zl">100%</span>
+            <button class="btn icon" id="zoomIn" title="Zoom in"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg></button>
+            <button class="btn" id="zoomReset" title="Reset zoom"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg><span>Reset</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage glass">
+        <div class="canvas" id="canvas"><div class="paper" id="paper"><img id="diagram" alt="" draggable="false"></div></div>
+        <p class="hint">Scroll or drag to move · Ctrl + wheel or double-click to zoom · ← → switch diagram</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
